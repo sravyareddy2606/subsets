@@ -1,0 +1,25 @@
+
+#A subset is a collection of elements that are part of a larger set or array. Unlike a subarray, which must be a contiguous sequence of elements from the original array, a subset can contain any combination of elements from the original array, in any order.
+# A subsequence is different from a subarray. While a subarray is a contiguous portion of an array, a subsequence is a sequence of elements from the array that may or may not be consecutive. In other words, a subsequence can be formed by selecting certain elements from the array, in the same order as they appear in the original array, but the selected elements don't have to be next to each other.
+
+
+
+
+
+
+class Solution:
+    def subsets(self,nums):
+        n=len(nums)
+        total_subsets=1<<n
+        ans=[]
+        for val in range(total_subsets):
+            lst=[]
+            for i in range(n):
+                if(val & (1<<i)):
+                   lst.append(nums[i])
+            ans.append(lst)
+        return ans
+nums=list(map(int,input().split()))
+sol=Solution()
+result=sol.subsets(nums)
+print(result)
